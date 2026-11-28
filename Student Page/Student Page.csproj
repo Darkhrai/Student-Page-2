@@ -10,7 +10,15 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include="C:\Users\wajid\OneDrive\Desktop\New folder\Form1.cs" Link="Form1.cs" />
+    <None Update="search_appeal.py">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="link_appeal.py">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Appeals\**\*.*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 
 </Project>

@@ -1,143 +1,244 @@
-using System.Text;
+using System;
+using System.IO;
+using System.Windows.Forms;
 
-namespace Student_Page;
-
-public partial class Form1 : Form
+namespace Student_Page
 {
-    public Form1()
+    public partial class Form1 : Form
     {
-        InitializeComponent();
-    }
-
-    private void Form1_Load(object sender, EventArgs e)
-    {
-        cboTerm.SelectedIndex = 0; // Default to "Fall"
-        currentTime.Value = DateTime.Now.Year;
-    }
-
-    private void btnSubmit_Click(object sender, EventArgs e)
-    {
-        // Validation for required fields
-        if (string.IsNullOrWhiteSpace(txtStudentName.Text))
+        public Form1()
         {
-            MessageBox.Show("Please enter the student's name.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            txtStudentName.Focus();
-            return;
+            InitializeComponent();
         }
 
-        if (string.IsNullOrWhiteSpace(txtStudentId.Text))
+        private void Form1_Load(object sender, EventArgs e)
         {
-            MessageBox.Show("Please enter the student ID number.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            txtStudentId.Focus();
-            return;
-        }
-
-        if (string.IsNullOrWhiteSpace(txtCourse.Text))
-        {
-            MessageBox.Show("Please enter the course name or code.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            txtCourse.Focus();
-            return;
-        }
-
-        if (string.IsNullOrWhiteSpace(txtAppealSummary.Text))
-        {
-            MessageBox.Show("Please enter a summary or reason for your appeal.", "Validation Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            txtAppealSummary.Focus();
-            return;
-        }
-
-        // Summary Confirmation Dialog
-        var confirmationText = new StringBuilder();
-        confirmationText.AppendLine("Your appeal has been successfully prepared!");
-        confirmationText.AppendLine();
-        confirmationText.AppendLine($"• Student: {txtStudentName.Text.Trim()} (ID: {txtStudentId.Text.Trim()})");
-        confirmationText.AppendLine($"• Email: {(string.IsNullOrWhiteSpace(txtEmail.Text) ? "N/A" : txtEmail.Text.Trim())}");
-        confirmationText.AppendLine($"• Course: {txtCourse.Text.Trim()}");
-        confirmationText.AppendLine($"• Instructor: {(string.IsNullOrWhiteSpace(txtInstructor.Text) ? "N/A" : txtInstructor.Text.Trim())}");
-        confirmationText.AppendLine($"• Term: {cboTerm.SelectedItem} {currentTime.Value}");
-        confirmationText.AppendLine();
-        confirmationText.AppendLine("Would you like to clear the form after submission?");
-
-        DialogResult result = MessageBox.Show(
-            confirmationText.ToString(),
-            "Appeal Submitted Successfully",
-            MessageBoxButtons.YesNo,
-            MessageBoxIcon.Information);
-
-        if (result == DialogResult.Yes)
-        {
-            ResetForm();
-        }
-    }
-
-    private void btnClear_Click(object sender, EventArgs e)
-    {
-        DialogResult confirm = MessageBox.Show(
-            "Are you sure you want to clear all entered details?",
-            "Confirm Reset",
-            MessageBoxButtons.YesNo,
-            MessageBoxIcon.Question);
-
-        if (confirm == DialogResult.Yes)
-        {
-            ResetForm();
-        }
-    }
-
-    private void btnSaveToFile_Click(object sender, EventArgs e)
-    {
-        if (string.IsNullOrWhiteSpace(txtStudentName.Text) && string.IsNullOrWhiteSpace(txtAppealSummary.Text))
-        {
-            MessageBox.Show("Please enter some details before exporting.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            return;
-        }
-
-        using SaveFileDialog saveFileDialog = new SaveFileDialog();
-        saveFileDialog.Filter = "Text Files (*.txt)|*.txt|All Files (*.*)|*.*";
-        saveFileDialog.Title = "Save Appeal Summary";
-        saveFileDialog.FileName = $"Appeal_{txtStudentId.Text.Trim()}_{DateTime.Now:yyyyMMdd}.txt";
-
-        if (saveFileDialog.ShowDialog() == DialogResult.OK)
-        {
-            var content = new StringBuilder();
-            content.AppendLine("==================================================");
-            content.AppendLine("         STUDENT ACADEMIC APPEAL FORM");
-            content.AppendLine("==================================================");
-            content.AppendLine($"Date Submitted : {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
-            content.AppendLine($"Student Name   : {txtStudentName.Text.Trim()}");
-            content.AppendLine($"Student ID #   : {txtStudentId.Text.Trim()}");
-            content.AppendLine($"Student Email  : {txtEmail.Text.Trim()}");
-            content.AppendLine($"Instructor     : {txtInstructor.Text.Trim()}");
-            content.AppendLine($"Course         : {txtCourse.Text.Trim()}");
-            content.AppendLine($"Academic Term  : {cboTerm.SelectedItem} {currentTime.Value}");
-            content.AppendLine("--------------------------------------------------");
-            content.AppendLine("SUMMARY OF APPEAL:");
-            content.AppendLine("--------------------------------------------------");
-            content.AppendLine(txtAppealSummary.Text.Trim());
-            content.AppendLine("==================================================");
-
-            try
+            if (cboTerm.SelectedIndex < 0)
             {
-                File.WriteAllText(saveFileDialog.FileName, content.ToString());
-                MessageBox.Show("Appeal successfully exported to file!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                cboTerm.SelectedIndex = 0; // "Fall"
             }
-            catch (Exception ex)
+            currentTime.Value = DateTime.Now.Year;
+
+            ApplyLockingMode(AppealManager.IsReviewMode);
+            PopulateControlsFromRecord();
+        }
+
+        private void btnNext_Click(object sender, EventArgs e)
+        {
+            // 1. Validation (unless in review mode where we are just reading)
+            if (!AppealManager.IsReviewMode)
             {
-                MessageBox.Show($"Failed to save file: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                if (string.IsNullOrWhiteSpace(txtStudentName.Text))
+                {
+                    MessageBox.Show("Please enter the student's name before proceeding.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtStudentName.Focus();
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(txtStudentId.Text))
+                {
+                    MessageBox.Show("Please enter the student ID number before proceeding.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtStudentId.Focus();
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(txtCourse.Text))
+                {
+                    MessageBox.Show("Please enter the course name or code before proceeding.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtCourse.Focus();
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(txtAppealSummary.Text))
+                {
+                    MessageBox.Show("Please enter a summary of the issue you are appealing before proceeding.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtAppealSummary.Focus();
+                    return;
+                }
+            }
+
+            // 2. Save Page 1 inputs into master record
+            SaveControlsToRecord();
+
+            // 3. Open Page 2 (ResolutionForm)
+            using var page2 = new ResolutionForm();
+            this.Hide();
+            page2.ShowDialog();
+            this.Show();
+
+            // Refresh upon returning
+            PopulateControlsFromRecord();
+            ApplyLockingMode(AppealManager.IsReviewMode);
+        }
+
+        private void btnSaveAppeal_Click(object sender, EventArgs e)
+        {
+            SaveControlsToRecord();
+
+            using SaveFileDialog sfd = new SaveFileDialog();
+            sfd.Filter = "Appeal JSON (*.json)|*.json";
+            sfd.Title = "Save Appeal Record";
+            string id = string.IsNullOrWhiteSpace(AppealManager.Current.StudentId) ? "Draft" : AppealManager.Current.StudentId.Trim();
+            sfd.FileName = $"Appeal_{id}.json";
+            sfd.InitialDirectory = AppealManager.GetAppealsDirectory();
+
+            if (sfd.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    AppealManager.SaveAppeal(AppealManager.Current, sfd.FileName);
+                    MessageBox.Show(
+                        $"Appeal saved successfully!\nLocation: {sfd.FileName}",
+                        "Save Success",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Failed to save appeal: {ex.Message}", "Save Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
             }
         }
-    }
 
-    private void ResetForm()
-    {
-        txtStudentName.Clear();
-        txtStudentId.Clear();
-        txtEmail.Clear();
-        txtInstructor.Clear();
-        txtCourse.Clear();
-        cboTerm.SelectedIndex = 0;
-        currentTime.Value = DateTime.Now.Year;
-        txtAppealSummary.Clear();
-        txtStudentName.Focus();
+        private void btnLoadAppeal_Click(object sender, EventArgs e)
+        {
+            using OpenFileDialog ofd = new OpenFileDialog();
+            ofd.Filter = "Appeal JSON (*.json)|*.json|All Files (*.*)|*.*";
+            ofd.Title = "Load Saved Appeal";
+            ofd.InitialDirectory = AppealManager.GetAppealsDirectory();
+
+            if (ofd.ShowDialog() == DialogResult.OK)
+            {
+                try
+                {
+                    var record = AppealManager.LoadAppeal(ofd.FileName);
+                    AppealManager.IsReviewMode = record.IsLocked;
+
+                    PopulateControlsFromRecord();
+                    ApplyLockingMode(AppealManager.IsReviewMode);
+
+                    MessageBox.Show(
+                        $"Appeal for {record.StudentName} (ID: {record.StudentId}) loaded successfully!",
+                        "Load Success",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Failed to load appeal file: {ex.Message}", "Load Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void btnSearch_Click(object sender, EventArgs e)
+        {
+            using var searchForm = new SearchAppealForm();
+            if (searchForm.ShowDialog() == DialogResult.OK && !string.IsNullOrWhiteSpace(searchForm.SelectedAppealPath))
+            {
+                try
+                {
+                    var record = AppealManager.LoadAppeal(searchForm.SelectedAppealPath);
+                    // Chair / Dean search activates Review Mode with student fields locked
+                    AppealManager.IsReviewMode = true;
+
+                    PopulateControlsFromRecord();
+                    ApplyLockingMode(true);
+
+                    MessageBox.Show(
+                        $"Loaded appeal for {record.StudentName} in Chair/Dean Review Mode.\nStudent fields are locked to prevent tampering.",
+                        "Chair & Dean Review Mode",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Error loading selected appeal: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            if (AppealManager.IsReviewMode)
+            {
+                // Switch back to Student Mode
+                if (MessageBox.Show("Switch back to Student Entry Mode and clear fields?", "Confirm", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                {
+                    AppealManager.IsReviewMode = false;
+                    AppealManager.Current = new AppealRecord();
+                    PopulateControlsFromRecord();
+                    ApplyLockingMode(false);
+                }
+                return;
+            }
+
+            if (MessageBox.Show("Are you sure you want to clear all entered details?", "Confirm Reset", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                AppealManager.Current = new AppealRecord();
+                PopulateControlsFromRecord();
+            }
+        }
+
+        private void SaveControlsToRecord()
+        {
+            var record = AppealManager.Current;
+            record.StudentName = txtStudentName.Text.Trim();
+            record.StudentId = txtStudentId.Text.Trim();
+            record.StudentEmail = txtEmail.Text.Trim();
+            record.Instructor = txtInstructor.Text.Trim();
+            record.Course = txtCourse.Text.Trim();
+            record.Term = cboTerm.SelectedItem?.ToString() ?? "Fall";
+            record.Year = (int)currentTime.Value;
+            record.AppealSummary = txtAppealSummary.Text.Trim();
+        }
+
+        private void PopulateControlsFromRecord()
+        {
+            var record = AppealManager.Current;
+            txtStudentName.Text = record.StudentName;
+            txtStudentId.Text = record.StudentId;
+            txtEmail.Text = record.StudentEmail;
+            txtInstructor.Text = record.Instructor;
+            txtCourse.Text = record.Course;
+
+            if (!string.IsNullOrWhiteSpace(record.Term))
+            {
+                int index = cboTerm.FindStringExact(record.Term);
+                if (index >= 0) cboTerm.SelectedIndex = index;
+            }
+
+            if (record.Year >= currentTime.Minimum && record.Year <= currentTime.Maximum)
+            {
+                currentTime.Value = record.Year;
+            }
+
+            txtAppealSummary.Text = record.AppealSummary;
+        }
+
+        private void ApplyLockingMode(bool isReviewMode)
+        {
+            // Navigation & Locking requirement: Unauthorized users cannot edit student statement
+            txtStudentName.ReadOnly = isReviewMode;
+            txtStudentId.ReadOnly = isReviewMode;
+            txtEmail.ReadOnly = isReviewMode;
+            txtInstructor.ReadOnly = isReviewMode;
+            txtCourse.ReadOnly = isReviewMode;
+            cboTerm.Enabled = !isReviewMode;
+            currentTime.Enabled = !isReviewMode;
+            txtAppealSummary.ReadOnly = isReviewMode;
+
+            if (isReviewMode)
+            {
+                lblModeBadge.Text = "MODE: CHAIR && DEAN REVIEW (LOCKED)";
+                lblModeBadge.BackColor = System.Drawing.Color.FromArgb(243, 232, 255);
+                lblModeBadge.ForeColor = System.Drawing.Color.FromArgb(126, 34, 206);
+            }
+            else
+            {
+                lblModeBadge.Text = "MODE: STUDENT ENTRY";
+                lblModeBadge.BackColor = System.Drawing.Color.FromArgb(220, 252, 231);
+                lblModeBadge.ForeColor = System.Drawing.Color.FromArgb(22, 101, 52);
+            }
+        }
     }
 }
