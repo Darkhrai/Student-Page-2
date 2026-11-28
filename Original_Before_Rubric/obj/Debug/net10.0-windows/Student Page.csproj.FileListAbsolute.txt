@@ -1,0 +1,8 @@
+C:\Users\wajid\OneDrive\Desktop\Original_Before_Rubric\obj\Debug\net10.0-windows\Student_Page.Form1.resources
+C:\Users\wajid\OneDrive\Desktop\Original_Before_Rubric\obj\Debug\net10.0-windows\Student_Page.ResolutionForm.resources
+C:\Users\wajid\OneDrive\Desktop\Original_Before_Rubric\obj\Debug\net10.0-windows\Student_Page.resolutionSought.resources
+C:\Users\wajid\OneDrive\Desktop\Original_Before_Rubric\obj\Debug\net10.0-windows\Student Page.csproj.GenerateResource.cache
+C:\Users\wajid\OneDrive\Desktop\Original_Before_Rubric\obj\Debug\net10.0-windows\Student Page.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\wajid\OneDrive\Desktop\Original_Before_Rubric\obj\Debug\net10.0-windows\Student Page.AssemblyInfoInputs.cache
+C:\Users\wajid\OneDrive\Desktop\Original_Before_Rubric\obj\Debug\net10.0-windows\Student Page.AssemblyInfo.cs
+C:\Users\wajid\OneDrive\Desktop\Original_Before_Rubric\obj\Debug\net10.0-windows\Student Page.csproj.CoreCompileInputs.cache
