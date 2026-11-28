@@ -1,0 +1,23 @@
+C:\Users\wajid\source\repos\Student Page\Student Page\bin\Debug\net10.0-windows\Student Page.exe
+C:\Users\wajid\source\repos\Student Page\Student Page\bin\Debug\net10.0-windows\Student Page.deps.json
+C:\Users\wajid\source\repos\Student Page\Student Page\bin\Debug\net10.0-windows\Student Page.runtimeconfig.json
+C:\Users\wajid\source\repos\Student Page\Student Page\bin\Debug\net10.0-windows\Student Page.dll
+C:\Users\wajid\source\repos\Student Page\Student Page\bin\Debug\net10.0-windows\Student Page.pdb
+C:\Users\wajid\source\repos\Student Page\Student Page\obj\Debug\net10.0-windows\Student_Page.Form1.resources
+C:\Users\wajid\source\repos\Student Page\Student Page\obj\Debug\net10.0-windows\Student Page.csproj.GenerateResource.cache
+C:\Users\wajid\source\repos\Student Page\Student Page\obj\Debug\net10.0-windows\Student Page.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\wajid\source\repos\Student Page\Student Page\obj\Debug\net10.0-windows\Student Page.AssemblyInfoInputs.cache
+C:\Users\wajid\source\repos\Student Page\Student Page\obj\Debug\net10.0-windows\Student Page.AssemblyInfo.cs
+C:\Users\wajid\source\repos\Student Page\Student Page\obj\Debug\net10.0-windows\Student Page.csproj.CoreCompileInputs.cache
+C:\Users\wajid\source\repos\Student Page\Student Page\obj\Debug\net10.0-windows\Student Page.dll
+C:\Users\wajid\source\repos\Student Page\Student Page\obj\Debug\net10.0-windows\refint\Student Page.dll
+C:\Users\wajid\source\repos\Student Page\Student Page\obj\Debug\net10.0-windows\Student Page.pdb
+C:\Users\wajid\source\repos\Student Page\Student Page\obj\Debug\net10.0-windows\Student Page.genruntimeconfig.cache
+C:\Users\wajid\source\repos\Student Page\Student Page\obj\Debug\net10.0-windows\ref\Student Page.dll
+C:\Users\wajid\source\repos\Student Page\Student Page\obj\Debug\net10.0-windows\Student_Page.ResolutionForm.resources
+C:\Users\wajid\source\repos\Student Page\Student Page\obj\Debug\net10.0-windows\Student Page.sourcelink.json
+C:\Users\wajid\source\repos\Student Page\Student Page\obj\Debug\net10.0-windows\Student_Page.resolutionSought.resources
+C:\Users\wajid\source\repos\Student Page\Student Page\bin\Debug\net10.0-windows\Appeals\Appeal_S1098234_Sample.json
+C:\Users\wajid\source\repos\Student Page\Student Page\bin\Debug\net10.0-windows\Appeals\Final_Appeal_S1098234.txt
+C:\Users\wajid\source\repos\Student Page\Student Page\bin\Debug\net10.0-windows\link_appeal.py
+C:\Users\wajid\source\repos\Student Page\Student Page\bin\Debug\net10.0-windows\search_appeal.py
