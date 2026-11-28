@@ -1,0 +1,18 @@
+C:\Users\wajid\.gemini\antigravity\brain\2764460d-c43d-4b70-ba33-fc82a7ed7a94\scratch\original_before_rubric\obj\Debug\net10.0-windows\Student_Page.Form1.resources
+C:\Users\wajid\.gemini\antigravity\brain\2764460d-c43d-4b70-ba33-fc82a7ed7a94\scratch\original_before_rubric\obj\Debug\net10.0-windows\Student_Page.ResolutionForm.resources
+C:\Users\wajid\.gemini\antigravity\brain\2764460d-c43d-4b70-ba33-fc82a7ed7a94\scratch\original_before_rubric\obj\Debug\net10.0-windows\Student_Page.resolutionSought.resources
+C:\Users\wajid\.gemini\antigravity\brain\2764460d-c43d-4b70-ba33-fc82a7ed7a94\scratch\original_before_rubric\obj\Debug\net10.0-windows\Student Page.csproj.GenerateResource.cache
+C:\Users\wajid\.gemini\antigravity\brain\2764460d-c43d-4b70-ba33-fc82a7ed7a94\scratch\original_before_rubric\obj\Debug\net10.0-windows\Student Page.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\wajid\.gemini\antigravity\brain\2764460d-c43d-4b70-ba33-fc82a7ed7a94\scratch\original_before_rubric\obj\Debug\net10.0-windows\Student Page.AssemblyInfoInputs.cache
+C:\Users\wajid\.gemini\antigravity\brain\2764460d-c43d-4b70-ba33-fc82a7ed7a94\scratch\original_before_rubric\obj\Debug\net10.0-windows\Student Page.AssemblyInfo.cs
+C:\Users\wajid\.gemini\antigravity\brain\2764460d-c43d-4b70-ba33-fc82a7ed7a94\scratch\original_before_rubric\obj\Debug\net10.0-windows\Student Page.csproj.CoreCompileInputs.cache
+C:\Users\wajid\.gemini\antigravity\brain\2764460d-c43d-4b70-ba33-fc82a7ed7a94\scratch\original_before_rubric\bin\Debug\net10.0-windows\Student Page.exe
+C:\Users\wajid\.gemini\antigravity\brain\2764460d-c43d-4b70-ba33-fc82a7ed7a94\scratch\original_before_rubric\bin\Debug\net10.0-windows\Student Page.deps.json
+C:\Users\wajid\.gemini\antigravity\brain\2764460d-c43d-4b70-ba33-fc82a7ed7a94\scratch\original_before_rubric\bin\Debug\net10.0-windows\Student Page.runtimeconfig.json
+C:\Users\wajid\.gemini\antigravity\brain\2764460d-c43d-4b70-ba33-fc82a7ed7a94\scratch\original_before_rubric\bin\Debug\net10.0-windows\Student Page.dll
+C:\Users\wajid\.gemini\antigravity\brain\2764460d-c43d-4b70-ba33-fc82a7ed7a94\scratch\original_before_rubric\bin\Debug\net10.0-windows\Student Page.pdb
+C:\Users\wajid\.gemini\antigravity\brain\2764460d-c43d-4b70-ba33-fc82a7ed7a94\scratch\original_before_rubric\obj\Debug\net10.0-windows\Student Page.dll
+C:\Users\wajid\.gemini\antigravity\brain\2764460d-c43d-4b70-ba33-fc82a7ed7a94\scratch\original_before_rubric\obj\Debug\net10.0-windows\refint\Student Page.dll
+C:\Users\wajid\.gemini\antigravity\brain\2764460d-c43d-4b70-ba33-fc82a7ed7a94\scratch\original_before_rubric\obj\Debug\net10.0-windows\Student Page.pdb
+C:\Users\wajid\.gemini\antigravity\brain\2764460d-c43d-4b70-ba33-fc82a7ed7a94\scratch\original_before_rubric\obj\Debug\net10.0-windows\Student Page.genruntimeconfig.cache
+C:\Users\wajid\.gemini\antigravity\brain\2764460d-c43d-4b70-ba33-fc82a7ed7a94\scratch\original_before_rubric\obj\Debug\net10.0-windows\ref\Student Page.dll
