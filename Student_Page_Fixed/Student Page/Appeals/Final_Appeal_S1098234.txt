@@ -1,0 +1,45 @@
+======================================================================
+              OFFICIAL COMPLETE STUDENT ACADEMIC APPEAL PACKAGE
+======================================================================
+Processed by Python Linker: 2026-11-27 20:19:42
+
+[PAGE 1: STUDENT & COURSE INFORMATION]
+----------------------------------------------------------------------
+Student Name    : Alex Johnson
+Student ID      : S1098234
+Email           : alex.johnson@university.edu
+Course          : CS 101 - Intro to Programming
+Instructor      : Dr. Jane Smith
+Academic Term   : Fall 2026
+
+[PAGE 1: SUMMARY OF APPEAL]
+----------------------------------------------------------------------
+Requesting impartial re-grading of Final Project due to rubric discrepancies.
+
+[PAGE 2: SEEKING RESOLUTION (PRIOR ATTEMPTS)]
+----------------------------------------------------------------------
+* Step 1 - Instructor/Faculty:
+  Contacted : Dr. Jane Smith
+  Outcome   : Discussed grading criteria via email. Advised to consult Chair.
+
+* Step 2 - Department Chair:
+  Contacted : Prof. Robert Davis
+  Outcome   : Department chair reviewed email trail and advised filing formal appeal.
+
+* Step 3 - Dean or Designate:
+  Contacted : Dean Sarah Connor
+  Outcome   : Awaiting hearing panel schedule.
+
+[PAGE 3: RESOLUTION SOUGHT]
+----------------------------------------------------------------------
+Remedy Requested : Impartial re-grading of question 4 on final exam.
+Attachments      : Exam_Review_Notes.pdf
+
+[PAGE 3: SUBMISSION CHECKLIST & SIGNATURE]
+----------------------------------------------------------------------
+Appeal Fee Paid  : Yes
+Truth Affidavit  : Verified
+Digital Signature: Alex Johnson
+Submission Date  : 2026-11-27T10:00:00
+======================================================================
+STATUS: Official 3-Page Appeal Successfully Linked and Ready for Panel.
