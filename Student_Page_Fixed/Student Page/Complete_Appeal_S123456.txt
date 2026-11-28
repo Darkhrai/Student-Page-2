@@ -1,0 +1,33 @@
+======================================================================
+              OFFICIAL STUDENT ACADEMIC APPEAL PACKAGE
+======================================================================
+Generated via Python Linker: 2026-11-27 01:31:35
+
+[SECTION 1: STUDENT & COURSE INFORMATION]
+----------------------------------------------------------------------
+Student Name    : Test Student
+Student ID      : S123456
+Email           : student@uni.edu
+Course          : CS 101
+Instructor      : Dr. Smith
+Academic Term   : Fall 2026
+
+[SECTION 2: SUMMARY OF APPEAL]
+----------------------------------------------------------------------
+Requesting grade review on final project.
+
+[SECTION 3: SEEKING RESOLUTION (PRIOR STEPS)]
+----------------------------------------------------------------------
+* STEP 1 - Instructor / Faculty Member:
+  Contacted : Dr. Smith
+  Outcome   : Discussed grading rubric via email.
+
+* STEP 2 - Department Chair / Program Director:
+  Contacted : Prof. Davis
+  Outcome   : Advised to submit formal appeal.
+
+* STEP 3 - Dean or Faculty Designate:
+  Contacted : Dean Connor
+  Outcome   : Awaiting committee review.
+======================================================================
+STATUS: Successfully Linked Page 1 and Page 2.
