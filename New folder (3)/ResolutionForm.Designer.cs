@@ -60,7 +60,7 @@ namespace Student_Page
             lblHeaderTitle.Name = "lblHeaderTitle";
             lblHeaderTitle.Size = new System.Drawing.Size(378, 32);
             lblHeaderTitle.TabIndex = 0;
-            lblHeaderTitle.Text = "SEEKING RESOLUTION (Page 2)";
+            lblHeaderTitle.Text = "SEEKING RESOLUTION (Page 2 of 3)";
             // 
             // lblHeaderSubtitle
             // 
