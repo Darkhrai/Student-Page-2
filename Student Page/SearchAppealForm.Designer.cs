@@ -38,6 +38,7 @@ namespace Student_Page
             colTerm = new DataGridViewTextBoxColumn();
             colStatus = new DataGridViewTextBoxColumn();
             colDate = new DataGridViewTextBoxColumn();
+            colFilePath = new DataGridViewTextBoxColumn();
             btnOpenAppeal = new Button();
             btnClose = new Button();
             lblStatus = new Label();
@@ -140,7 +141,7 @@ namespace Student_Page
             dgvResults.AllowUserToDeleteRows = false;
             dgvResults.BackgroundColor = System.Drawing.Color.White;
             dgvResults.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvResults.Columns.AddRange(new DataGridViewColumn[] { colId, colName, colCourse, colTerm, colStatus, colDate });
+            dgvResults.Columns.AddRange(new DataGridViewColumn[] { colId, colName, colCourse, colTerm, colStatus, colDate, colFilePath });
             dgvResults.Location = new System.Drawing.Point(20, 180);
             dgvResults.MultiSelect = false;
             dgvResults.Name = "dgvResults";
@@ -199,6 +200,13 @@ namespace Student_Page
             colDate.Name = "colDate";
             colDate.ReadOnly = true;
             colDate.Width = 110;
+            // 
+            // colFilePath
+            // 
+            colFilePath.HeaderText = "FilePath";
+            colFilePath.Name = "colFilePath";
+            colFilePath.ReadOnly = true;
+            colFilePath.Visible = false;
             // 
             // btnOpenAppeal
             // 
@@ -285,6 +293,7 @@ namespace Student_Page
         private DataGridViewTextBoxColumn colTerm;
         private DataGridViewTextBoxColumn colStatus;
         private DataGridViewTextBoxColumn colDate;
+        private DataGridViewTextBoxColumn colFilePath;
         private Button btnOpenAppeal;
         private Button btnClose;
         private Label lblStatus;

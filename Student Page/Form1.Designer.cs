@@ -50,6 +50,7 @@ partial class Form1
         btnLoadAppeal = new Button();
         btnSearch = new Button();
         btnClear = new Button();
+        btnSwitchRole = new Button();
         grpInfo.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)currentTime).BeginInit();
         grpAppeal.SuspendLayout();
@@ -374,12 +375,29 @@ partial class Form1
         btnClear.UseVisualStyleBackColor = false;
         btnClear.Click += btnClear_Click;
         // 
+        // btnSwitchRole
+        // 
+        btnSwitchRole.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+        btnSwitchRole.Cursor = Cursors.Hand;
+        btnSwitchRole.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
+        btnSwitchRole.FlatStyle = FlatStyle.Flat;
+        btnSwitchRole.Font = new System.Drawing.Font("Segoe UI", 8F);
+        btnSwitchRole.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
+        btnSwitchRole.Location = new System.Drawing.Point(645, 53);
+        btnSwitchRole.Name = "btnSwitchRole";
+        btnSwitchRole.Size = new System.Drawing.Size(100, 26);
+        btnSwitchRole.TabIndex = 9;
+        btnSwitchRole.Text = "Switch Role";
+        btnSwitchRole.UseVisualStyleBackColor = false;
+        btnSwitchRole.Click += btnSwitchRole_Click;
+        // 
         // Form1
         // 
         AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
         AutoScaleMode = AutoScaleMode.Font;
         BackColor = System.Drawing.Color.FromArgb(250, 250, 250);
         ClientSize = new System.Drawing.Size(770, 638);
+        Controls.Add(btnSwitchRole);
         Controls.Add(lblModeBadge);
         Controls.Add(btnClear);
         Controls.Add(btnSearch);
@@ -433,4 +451,5 @@ partial class Form1
     private Button btnLoadAppeal;
     private Button btnSearch;
     private Button btnClear;
+    private Button btnSwitchRole;
 }

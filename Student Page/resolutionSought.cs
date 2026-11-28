@@ -10,12 +10,19 @@ namespace Student_Page
         public resolutionSought()
         {
             InitializeComponent();
+            this.FormClosing += (s, e) =>
+            {
+                if (!AppealManager.IsReviewMode && !AppealManager.Current.IsLocked)
+                {
+                    SaveControlsToRecord();
+                }
+            };
         }
 
         private void resolutionSought_Load(object sender, EventArgs e)
         {
             PopulateControlsFromRecord();
-            ApplyLockingMode(AppealManager.IsReviewMode);
+            ApplyLockingMode(AppealManager.IsReviewMode || AppealManager.Current.IsLocked);
         }
 
         private void btnBrowseFile_Click(object sender, EventArgs e)
@@ -32,9 +39,9 @@ namespace Student_Page
 
         private void btnSubmit_Click(object sender, EventArgs e)
         {
-            if (AppealManager.IsReviewMode)
+            if (AppealManager.IsReviewMode || AppealManager.Current.IsLocked)
             {
-                // In review mode, button acts as Close
+                // In review or submitted-locked mode, button acts as Close
                 this.Close();
                 return;
             }
@@ -73,6 +80,7 @@ namespace Student_Page
             var record = AppealManager.Current;
             record.Status = "Submitted";
             record.IsLocked = true; // Lock appeal upon final submission
+            AppealManager.IsReviewMode = true;
 
             string savedPath = "";
             try
@@ -182,7 +190,10 @@ namespace Student_Page
 
         private void btnBack_Click(object sender, EventArgs e)
         {
-            SaveControlsToRecord();
+            if (!AppealManager.IsReviewMode && !AppealManager.Current.IsLocked)
+            {
+                SaveControlsToRecord();
+            }
             this.Close();
         }
 
@@ -212,24 +223,32 @@ namespace Student_Page
             dtpDate.Value = record.SubmissionDate > DateTime.MinValue ? record.SubmissionDate : DateTime.Now;
         }
 
-        private void ApplyLockingMode(bool isReviewMode)
+        private void ApplyLockingMode(bool locked)
         {
-            txtResolutionSought.ReadOnly = isReviewMode;
-            btnBrowseFile.Enabled = !isReviewMode;
-            chkResolutionAttempted.Enabled = !isReviewMode;
-            chkOutcomeIdentified.Enabled = !isReviewMode;
-            chkTruthful.Enabled = !isReviewMode;
-            chkFeePaid.Enabled = !isReviewMode;
-            txtSignature.ReadOnly = isReviewMode;
-            dtpDate.Enabled = !isReviewMode;
-            btnClear.Enabled = !isReviewMode;
+            txtResolutionSought.ReadOnly = locked;
+            btnBrowseFile.Enabled = !locked;
+            chkResolutionAttempted.Enabled = !locked;
+            chkOutcomeIdentified.Enabled = !locked;
+            chkTruthful.Enabled = !locked;
+            chkFeePaid.Enabled = !locked;
+            txtSignature.ReadOnly = locked;
+            dtpDate.Enabled = !locked;
+            btnClear.Enabled = !locked;
+            btnSaveDraft.Enabled = !locked;
 
-            if (isReviewMode)
+            if (AppealManager.IsChairOrDean)
             {
-                lblModeBadge.Text = "MODE: CHAIR && DEAN REVIEW (LOCKED)";
+                lblModeBadge.Text = $"MODE: {AppealManager.CurrentRole.ToUpper()} REVIEW (LOCKED)";
                 lblModeBadge.BackColor = System.Drawing.Color.FromArgb(243, 232, 255);
                 lblModeBadge.ForeColor = System.Drawing.Color.FromArgb(126, 34, 206);
                 btnSubmit.Text = "Close Review";
+            }
+            else if (locked)
+            {
+                lblModeBadge.Text = "MODE: SUBMITTED (LOCKED)";
+                lblModeBadge.BackColor = System.Drawing.Color.FromArgb(254, 243, 199);
+                lblModeBadge.ForeColor = System.Drawing.Color.FromArgb(146, 64, 14);
+                btnSubmit.Text = "Close (Submitted)";
             }
             else
             {

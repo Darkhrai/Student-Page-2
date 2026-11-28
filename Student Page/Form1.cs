@@ -1,11 +1,15 @@
 using System;
 using System.IO;
+using System.Net.Mail;
+using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
 namespace Student_Page
 {
     public partial class Form1 : Form
     {
+        public bool SwitchRoleRequested = false;
+
         public Form1()
         {
             InitializeComponent();
@@ -19,14 +23,17 @@ namespace Student_Page
             }
             currentTime.Value = DateTime.Now.Year;
 
-            ApplyLockingMode(AppealManager.IsReviewMode);
+            btnSearch.Visible = AppealManager.IsChairOrDean;
             PopulateControlsFromRecord();
+            ApplyLockingMode(AppealManager.IsReviewMode || AppealManager.Current.IsLocked);
         }
 
         private void btnNext_Click(object sender, EventArgs e)
         {
-            // 1. Validation (unless in review mode where we are just reading)
-            if (!AppealManager.IsReviewMode)
+            bool isLocked = AppealManager.IsReviewMode || AppealManager.Current.IsLocked;
+
+            // 1. Validation (unless locked/review mode where we are just reading)
+            if (!isLocked)
             {
                 if (string.IsNullOrWhiteSpace(txtStudentName.Text))
                 {
@@ -35,10 +42,19 @@ namespace Student_Page
                     return;
                 }
 
-                if (string.IsNullOrWhiteSpace(txtStudentId.Text))
+                string studentId = txtStudentId.Text.Trim();
+                if (!Regex.IsMatch(studentId, @"^[A-Za-z0-9\-]{5,15}$"))
                 {
-                    MessageBox.Show("Please enter the student ID number before proceeding.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("Please enter a valid Student ID (5-15 letters or numbers, e.g., S1098234).", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     txtStudentId.Focus();
+                    return;
+                }
+
+                string email = txtEmail.Text.Trim();
+                if (string.IsNullOrWhiteSpace(email) || !MailAddress.TryCreate(email, out var addr) || !addr.Host.Contains('.'))
+                {
+                    MessageBox.Show("Please enter a valid email address (e.g., student@university.edu).", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtEmail.Focus();
                     return;
                 }
 
@@ -55,10 +71,10 @@ namespace Student_Page
                     txtAppealSummary.Focus();
                     return;
                 }
-            }
 
-            // 2. Save Page 1 inputs into master record
-            SaveControlsToRecord();
+                // 2. Save Page 1 inputs into master record
+                SaveControlsToRecord();
+            }
 
             // 3. Open Page 2 (ResolutionForm)
             using var page2 = new ResolutionForm();
@@ -68,7 +84,7 @@ namespace Student_Page
 
             // Refresh upon returning
             PopulateControlsFromRecord();
-            ApplyLockingMode(AppealManager.IsReviewMode);
+            ApplyLockingMode(AppealManager.IsReviewMode || AppealManager.Current.IsLocked);
         }
 
         private void btnSaveAppeal_Click(object sender, EventArgs e)
@@ -132,20 +148,25 @@ namespace Student_Page
 
         private void btnSearch_Click(object sender, EventArgs e)
         {
+            if (!AppealManager.IsChairOrDean)
+            {
+                MessageBox.Show("Only the Department Chair or Dean can access the Appeal Search.", "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             using var searchForm = new SearchAppealForm();
             if (searchForm.ShowDialog() == DialogResult.OK && !string.IsNullOrWhiteSpace(searchForm.SelectedAppealPath))
             {
                 try
                 {
                     var record = AppealManager.LoadAppeal(searchForm.SelectedAppealPath);
-                    // Chair / Dean search activates Review Mode with student fields locked
                     AppealManager.IsReviewMode = true;
 
                     PopulateControlsFromRecord();
                     ApplyLockingMode(true);
 
                     MessageBox.Show(
-                        $"Loaded appeal for {record.StudentName} in Chair/Dean Review Mode.\nStudent fields are locked to prevent tampering.",
+                        $"Loaded appeal for {record.StudentName} in {AppealManager.CurrentRole} Review Mode.\nStudent fields are locked to prevent tampering.",
                         "Chair & Dean Review Mode",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Information);
@@ -157,15 +178,25 @@ namespace Student_Page
             }
         }
 
+        private void btnSwitchRole_Click(object sender, EventArgs e)
+        {
+            SwitchRoleRequested = true;
+            this.Close();
+        }
+
         private void btnClear_Click(object sender, EventArgs e)
         {
-            if (AppealManager.IsReviewMode)
+            if (AppealManager.IsReviewMode || AppealManager.Current.IsLocked)
             {
-                // Switch back to Student Mode
-                if (MessageBox.Show("Switch back to Student Entry Mode and clear fields?", "Confirm", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                if (AppealManager.IsChairOrDean)
                 {
-                    AppealManager.IsReviewMode = false;
-                    AppealManager.Current = new AppealRecord();
+                    MessageBox.Show("Review Mode is read-only. Use 'Search (Chair & Dean)' to open another appeal or 'Switch Role' to change roles.", "Locked", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+
+                if (MessageBox.Show("This appeal is already submitted and locked. Start a new blank appeal?", "New Appeal", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                {
+                    AppealManager.ResetNewAppeal();
                     PopulateControlsFromRecord();
                     ApplyLockingMode(false);
                 }
@@ -174,7 +205,7 @@ namespace Student_Page
 
             if (MessageBox.Show("Are you sure you want to clear all entered details?", "Confirm Reset", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
-                AppealManager.Current = new AppealRecord();
+                AppealManager.ResetNewAppeal();
                 PopulateControlsFromRecord();
             }
         }
@@ -215,23 +246,30 @@ namespace Student_Page
             txtAppealSummary.Text = record.AppealSummary;
         }
 
-        private void ApplyLockingMode(bool isReviewMode)
+        private void ApplyLockingMode(bool locked)
         {
-            // Navigation & Locking requirement: Unauthorized users cannot edit student statement
-            txtStudentName.ReadOnly = isReviewMode;
-            txtStudentId.ReadOnly = isReviewMode;
-            txtEmail.ReadOnly = isReviewMode;
-            txtInstructor.ReadOnly = isReviewMode;
-            txtCourse.ReadOnly = isReviewMode;
-            cboTerm.Enabled = !isReviewMode;
-            currentTime.Enabled = !isReviewMode;
-            txtAppealSummary.ReadOnly = isReviewMode;
+            // Navigation & Locking requirement: Unauthorized users cannot edit submitted/reviewed statement
+            txtStudentName.ReadOnly = locked;
+            txtStudentId.ReadOnly = locked;
+            txtEmail.ReadOnly = locked;
+            txtInstructor.ReadOnly = locked;
+            txtCourse.ReadOnly = locked;
+            cboTerm.Enabled = !locked;
+            currentTime.Enabled = !locked;
+            txtAppealSummary.ReadOnly = locked;
+            btnSaveAppeal.Enabled = !locked;
 
-            if (isReviewMode)
+            if (AppealManager.IsChairOrDean)
             {
-                lblModeBadge.Text = "MODE: CHAIR && DEAN REVIEW (LOCKED)";
+                lblModeBadge.Text = $"MODE: {AppealManager.CurrentRole.ToUpper()} REVIEW (LOCKED)";
                 lblModeBadge.BackColor = System.Drawing.Color.FromArgb(243, 232, 255);
                 lblModeBadge.ForeColor = System.Drawing.Color.FromArgb(126, 34, 206);
+            }
+            else if (locked)
+            {
+                lblModeBadge.Text = "MODE: SUBMITTED (LOCKED)";
+                lblModeBadge.BackColor = System.Drawing.Color.FromArgb(254, 243, 199);
+                lblModeBadge.ForeColor = System.Drawing.Color.FromArgb(146, 64, 14);
             }
             else
             {

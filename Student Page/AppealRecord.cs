@@ -57,6 +57,19 @@ namespace Student_Page
 
         // Active mode: Student vs Chair / Dean Review
         public static bool IsReviewMode { get; set; } = false;
+        public static string CurrentRole { get; set; } = "Student"; // "Student", "Chair", "Dean"
+        public static bool IsChairOrDean => CurrentRole == "Chair" || CurrentRole == "Dean";
+        public static string CurrentFilePath { get; set; } = "";
+
+        public static void ResetNewAppeal()
+        {
+            _current = new AppealRecord();
+            CurrentFilePath = "";
+            if (!IsChairOrDean)
+            {
+                IsReviewMode = false;
+            }
+        }
 
         public static string GetAppealsDirectory()
         {
@@ -79,14 +92,21 @@ namespace Student_Page
         {
             if (string.IsNullOrWhiteSpace(targetPath))
             {
-                string id = string.IsNullOrWhiteSpace(record.StudentId) ? "Draft" : record.StudentId.Trim();
-                string timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
-                targetPath = Path.Combine(GetAppealsDirectory(), $"Appeal_{id}_{timestamp}.json");
+                if (!string.IsNullOrWhiteSpace(CurrentFilePath))
+                {
+                    targetPath = CurrentFilePath;
+                }
+                else
+                {
+                    string id = string.IsNullOrWhiteSpace(record.StudentId) ? "Draft" : record.StudentId.Trim();
+                    targetPath = Path.Combine(GetAppealsDirectory(), $"Appeal_{id}.json");
+                }
             }
 
             var options = new JsonSerializerOptions { WriteIndented = true };
             string json = JsonSerializer.Serialize(record, options);
             File.WriteAllText(targetPath, json);
+            CurrentFilePath = targetPath;
             return targetPath;
         }
 
@@ -105,6 +125,7 @@ namespace Student_Page
             }
 
             Current = record;
+            CurrentFilePath = filePath;
             return record;
         }
     }

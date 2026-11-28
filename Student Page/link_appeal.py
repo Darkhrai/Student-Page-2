@@ -41,7 +41,8 @@ def link_appeal_data(data, output_dir=None):
     signature = data.get("Signature") or p3.get("signature", "N/A")
     sub_date = data.get("SubmissionDate") or p3.get("submission_date", timestamp)
     fee_paid = "Yes" if (data.get("FeePaid") or p3.get("fee_paid")) else "No"
-    truth_cert = "Verified" if (data.get("TruthfulCertified", True) or p3.get("truthful", True)) else "Unverified"
+    truth_val = data["TruthfulCertified"] if "TruthfulCertified" in data else p3.get("truthful", False)
+    truth_cert = "Verified" if truth_val else "Unverified"
     
     # Format the combined report
     report = f"""======================================================================

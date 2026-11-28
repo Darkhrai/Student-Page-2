@@ -69,12 +69,14 @@ namespace Student_Page
                 ProcessStartInfo psi = new ProcessStartInfo
                 {
                     FileName = "python",
-                    Arguments = $"\"{scriptPath}\" \"{query}\" \"{appealsFolder}\"",
                     UseShellExecute = false,
                     RedirectStandardOutput = true,
                     RedirectStandardError = true,
                     CreateNoWindow = true
                 };
+                psi.ArgumentList.Add(scriptPath);
+                psi.ArgumentList.Add(query);
+                psi.ArgumentList.Add(appealsFolder);
 
                 using Process? proc = Process.Start(psi);
                 if (proc == null)
@@ -107,7 +109,8 @@ namespace Student_Page
                         item.Course,
                         item.Term,
                         item.Status,
-                        item.Date
+                        item.Date,
+                        item.FilePath
                     );
                 }
 
@@ -140,10 +143,10 @@ namespace Student_Page
                 return;
             }
 
-            int index = dgvResults.SelectedRows[0].Index;
-            if (index >= 0 && index < _results.Count)
+            string? path = dgvResults.SelectedRows[0].Cells["colFilePath"].Value?.ToString();
+            if (!string.IsNullOrWhiteSpace(path))
             {
-                SelectedAppealPath = _results[index].FilePath;
+                SelectedAppealPath = path;
                 this.DialogResult = DialogResult.OK;
                 this.Close();
             }

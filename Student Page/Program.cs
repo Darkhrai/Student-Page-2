@@ -8,10 +8,47 @@ namespace Student_Page
         [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new Form1());
+
+            while (true)
+            {
+                using var login = new LoginForm();
+                if (login.ShowDialog() != DialogResult.OK)
+                {
+                    break;
+                }
+
+                if (AppealManager.IsChairOrDean)
+                {
+                    using var searchForm = new SearchAppealForm();
+                    if (searchForm.ShowDialog() == DialogResult.OK && !string.IsNullOrWhiteSpace(searchForm.SelectedAppealPath))
+                    {
+                        try
+                        {
+                            AppealManager.LoadAppeal(searchForm.SelectedAppealPath);
+                            AppealManager.IsReviewMode = true;
+                        }
+                        catch (Exception ex)
+                        {
+                            MessageBox.Show($"Error loading selected appeal: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            continue;
+                        }
+                    }
+                    else
+                    {
+                        // Chair/Dean closed search without opening an appeal -> back to role login
+                        continue;
+                    }
+                }
+
+                using var mainForm = new Form1();
+                Application.Run(mainForm);
+
+                if (!mainForm.SwitchRoleRequested)
+                {
+                    break;
+                }
+            }
         }
     }
 }

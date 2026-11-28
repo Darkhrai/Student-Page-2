@@ -40,6 +40,9 @@ def search_appeals(query="", folder="Appeals"):
             course = str(data.get("Course", "")).strip()
             term = f"{data.get('Term', '')} {data.get('Year', '')}".strip()
             status = str(data.get("Status", "Submitted")).strip()
+            if status.lower() == "draft":
+                continue
+
             sub_date = str(data.get("SubmissionDate", ""))[:10]
             summary = str(data.get("AppealSummary", "")).strip()
 

@@ -8,6 +8,13 @@ namespace Student_Page
         public ResolutionForm()
         {
             InitializeComponent();
+            this.FormClosing += (s, e) =>
+            {
+                if (!AppealManager.IsReviewMode && !AppealManager.Current.IsLocked)
+                {
+                    SaveControlsToRecord();
+                }
+            };
         }
 
         public ResolutionForm(string instructorName) : this()
@@ -22,13 +29,15 @@ namespace Student_Page
         {
             PopulateControlsFromRecord();
             UpdateStepLocking();
-            ApplyModeStyling(AppealManager.IsReviewMode);
+            ApplyModeStyling(AppealManager.IsReviewMode || AppealManager.Current.IsLocked);
         }
 
         private void btnNext_Click(object sender, EventArgs e)
         {
-            // Validate that at least Step 1 is filled (unless in review mode)
-            if (!AppealManager.IsReviewMode)
+            bool locked = AppealManager.IsReviewMode || AppealManager.Current.IsLocked;
+
+            // Validate that at least Step 1 is filled (unless locked/review mode)
+            if (!locked)
             {
                 if (string.IsNullOrWhiteSpace(txtStep1Name.Text) && string.IsNullOrWhiteSpace(txtStep1Outcome.Text))
                 {
@@ -40,9 +49,9 @@ namespace Student_Page
                     txtStep1Name.Focus();
                     return;
                 }
-            }
 
-            SaveControlsToRecord();
+                SaveControlsToRecord();
+            }
 
             // Open Page 3 (resolutionSought)
             using var page3 = new resolutionSought();
@@ -52,11 +61,15 @@ namespace Student_Page
 
             PopulateControlsFromRecord();
             UpdateStepLocking();
+            ApplyModeStyling(AppealManager.IsReviewMode || AppealManager.Current.IsLocked);
         }
 
         private void btnBack_Click(object sender, EventArgs e)
         {
-            SaveControlsToRecord();
+            if (!AppealManager.IsReviewMode && !AppealManager.Current.IsLocked)
+            {
+                SaveControlsToRecord();
+            }
             this.Close();
         }
 
@@ -87,6 +100,8 @@ namespace Student_Page
 
         private void btnClear_Click(object sender, EventArgs e)
         {
+            if (AppealManager.IsReviewMode || AppealManager.Current.IsLocked) return;
+
             if (MessageBox.Show("Are you sure you want to clear Page 2 fields?", "Confirm Clear", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
                 txtStep1Name.Clear();
@@ -115,9 +130,9 @@ namespace Student_Page
         /// </summary>
         private void UpdateStepLocking()
         {
-            if (AppealManager.IsReviewMode)
+            if (AppealManager.IsReviewMode || AppealManager.Current.IsLocked)
             {
-                // In review mode, Chair and Dean have full access to their respective steps
+                // In locked/review mode, all steps are enabled for reading (textboxes are ReadOnly)
                 grpStep1.Enabled = true;
                 grpStep2.Enabled = true;
                 grpStep3.Enabled = true;
@@ -153,13 +168,28 @@ namespace Student_Page
             txtStep3Outcome.Text = record.Step3Outcome;
         }
 
-        private void ApplyModeStyling(bool isReviewMode)
+        private void ApplyModeStyling(bool locked)
         {
-            if (isReviewMode)
+            txtStep1Name.ReadOnly = locked;
+            txtStep1Outcome.ReadOnly = locked;
+            txtStep2Name.ReadOnly = locked;
+            txtStep2Outcome.ReadOnly = locked;
+            txtStep3Name.ReadOnly = locked;
+            txtStep3Outcome.ReadOnly = locked;
+            btnClear.Enabled = !locked;
+            btnSaveDraft.Enabled = !locked;
+
+            if (AppealManager.IsChairOrDean)
             {
-                lblModeBadge.Text = "MODE: CHAIR && DEAN REVIEW";
+                lblModeBadge.Text = $"MODE: {AppealManager.CurrentRole.ToUpper()} REVIEW (LOCKED)";
                 lblModeBadge.BackColor = System.Drawing.Color.FromArgb(243, 232, 255);
                 lblModeBadge.ForeColor = System.Drawing.Color.FromArgb(126, 34, 206);
+            }
+            else if (locked)
+            {
+                lblModeBadge.Text = "MODE: SUBMITTED (LOCKED)";
+                lblModeBadge.BackColor = System.Drawing.Color.FromArgb(254, 243, 199);
+                lblModeBadge.ForeColor = System.Drawing.Color.FromArgb(146, 64, 14);
             }
             else
             {
